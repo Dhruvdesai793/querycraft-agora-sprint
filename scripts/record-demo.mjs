@@ -1,0 +1,58 @@
+import { chromium } from 'playwright'
+import { existsSync, writeFileSync } from 'node:fs'
+
+const executablePath = process.env.CHROME_PATH || (existsSync('/opt/google/chrome/chrome') ? '/opt/google/chrome/chrome' : undefined)
+const browser = await chromium.launch({ executablePath, headless: true, args: ['--no-sandbox'] })
+const context = await browser.newContext({
+  viewport: { width: 1440, height: 900 },
+  recordVideo: { dir: '/tmp/querycraft-recordings', size: { width: 1440, height: 900 } },
+})
+const page = await context.newPage()
+const start = Date.now()
+const captions = []
+const caption = text => captions.push({ at: (Date.now() - start) / 1000, text })
+const hold = milliseconds => page.waitForTimeout(milliseconds)
+const check = page.getByRole('button', { name: 'Check answer' })
+const editor = page.getByRole('textbox', { name: 'SQL query' })
+try {
+  caption('A guided retail analytics mission opens in the learning lab.')
+  await page.goto(process.env.APP_URL || 'http://127.0.0.1:5173')
+  await check.waitFor()
+  await page.getByText('5 rows', { exact: true }).waitFor()
+  await hold(4500)
+  caption('The schema and contextual hint help learners form a query.')
+  await page.getByRole('button', { name: 'Reveal hint' }).click()
+  await hold(4000)
+  caption('Checking the starter query gives immediate feedback.')
+  await check.click()
+  await page.getByText('The result does not match the objective yet.').waitFor()
+  await hold(4000)
+  caption('The learner filters and sorts the data, then checks the answer.')
+  await editor.fill('')
+  await editor.pressSequentially('SELECT name, stock FROM products WHERE stock < 10 ORDER BY stock', { delay: 28 })
+  await check.click()
+  await page.getByText('Mission complete. Your result matches the objective.').waitFor()
+  await hold(4500)
+  caption('A completed mission unlocks the next skill.')
+  await page.getByRole('button', { name: 'Next mission' }).click()
+  await page.getByRole('heading', { name: 'Rank best sellers' }).waitFor()
+  await hold(4000)
+  await editor.fill('SELECT product_id, SUM(quantity) FROM sales GROUP BY product_id ORDER BY SUM(quantity) DESC, product_id LIMIT 3')
+  await check.click()
+  await page.getByText('Mission complete. Your result matches the objective.').waitFor()
+  await page.getByRole('button', { name: 'Next mission' }).click()
+  await page.getByRole('heading', { name: 'Analyze category revenue' }).waitFor()
+  await hold(3500)
+  caption('The instructor view summarizes checks and skill completion on this device.')
+  await page.getByRole('button', { name: 'Instructor view' }).click()
+  await page.getByRole('heading', { name: 'Learning overview' }).waitFor()
+  await hold(6500)
+  captions.push({ at: (Date.now() - start) / 1000, text: '' })
+} finally {
+  const video = page.video()
+  await context.close()
+  if (video) await video.saveAs('/tmp/querycraft-raw.webm')
+  await browser.close()
+}
+writeFileSync('/tmp/querycraft-captions.json', JSON.stringify(captions, null, 2))
+console.log('Recorded walkthrough to /tmp/querycraft-raw.webm')

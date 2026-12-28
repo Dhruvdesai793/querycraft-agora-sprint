@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QueryCraft pitch</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #17283b; background: #142438; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.slide { position: relative; width: 1280px; height: 720px; overflow: hidden; padding: 65px 78px; background: #f5f7fa; break-after: page }
+.slide:last-child { break-after: auto }
+.dark { color: #f7f9fc; background: #142438 }
+.grid { background-image: linear-gradient(#304258 1px, transparent 1px), linear-gradient(90deg,#304258 1px,transparent 1px); background-size: 42px 42px }
+.eyebrow { color: #89541b; font-size: 15px; letter-spacing: 2.4px; font-weight: 700; text-transform: uppercase }
+.dark .eyebrow { color: #ffbc58 }
+h1,h2,p { margin: 0 }
+h1 { font-size: 77px; letter-spacing: -4px; line-height: 1.04; margin: 25px 0 20px; max-width: 850px }
+h2 { font-size: 50px; letter-spacing: -2.6px; line-height: 1.1; margin: 15px 0 25px; max-width: 1050px }
+p { font-size: 23px; line-height: 1.45; color: #536477; max-width: 900px }
+.dark p { color: #b9c7d7 }
+.footer { position: absolute; bottom: 32px; left: 78px; right: 78px; display: flex; justify-content: space-between; color: #65788f; font-size: 13px; font-weight: 700; letter-spacing: 1.4px }
+.dark .footer { color: #9babc0 }
+.brand { display: inline-flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 750; letter-spacing: -1px }
+.mark { width: 34px; height: 32px; background: #ffbc58; clip-path: polygon(50% 0,100% 25%,50% 50%,0 25%,0 13%,50% 38%,100% 13%,100% 50%,50% 75%,0 50%,0 38%,50% 63%,100% 38%,100% 75%,50% 100%,0 75%,0 63%,50% 88%,100% 63%,100% 25%,50% 0) }
+.cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 32px }
+.card { background: white; border: 1px solid #d8e1e9; border-radius: 18px; padding: 24px; min-height: 215px }
+.card b { display: block; color: #9b601d; font-size: 16px; letter-spacing: 1.2px; margin-bottom: 18px }
+.card h3 { font-size: 25px; margin: 0 0 12px; letter-spacing: -.7px }
+.card p { font-size: 18px }
+.screen { display: block; width: 780px; border: 1px solid #c9d3dd; border-radius: 13px; margin: 15px auto 0; box-shadow: 0 10px 24px #14243822 }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 35px }
+.box { padding: 24px 28px; border-radius: 18px; background: #fff; border: 1px solid #d8e1e9 }
+.box h3 { font-size: 25px; margin: 0 0 12px }.box p { font-size: 19px }
+.accent { color: #9b601d; font-weight: 700 }
+</style>
+</head>
+<body>
+<section class="slide dark grid">
+  <div class="brand"><span class="mark"></span> QueryCraft</div>
+  <div class="eyebrow" style="margin-top:90px">Agora Edtech Sprint · Product pitch</div>
+  <h1>SQL practice,<br>made visible.</h1>
+  <p>A guided learning studio for vocational analytics.</p>
+  <div class="footer"><span>QUERYCRAFT</span><span>01 / 06</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">The problem</div>
+  <h2>Knowing syntax is only the start.</h2>
+  <p>Beginning analysts need realistic practice and timely feedback. Instructors need a clear view of which skills have been practiced.</p>
+  <div class="cards">
+    <div class="card"><b>01</b><h3>Practice</h3><p>Turn a concrete retail task into a SQL query.</p></div>
+    <div class="card"><b>02</b><h3>Feedback</h3><p>See actual results and a hint when needed.</p></div>
+    <div class="card"><b>03</b><h3>Visibility</h3><p>Review completed skills and recent checks.</p></div>
+  </div>
+  <div class="footer"><span>QUERYCRAFT</span><span>02 / 06</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">The product</div>
+  <h2 style="margin-bottom:5px">A real SQL workspace.</h2>
+  <p style="font-size:19px">Guided missions, schema, query editor and results in one view.</p>
+  <img class="screen" src="workspace.png" alt="QueryCraft learning lab">
+  <div class="footer"><span>QUERYCRAFT</span><span>03 / 06</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">How it works</div>
+  <h2>Immediate, reproducible checks.</h2>
+  <div class="cards">
+    <div class="card"><b>01 / INPUT</b><h3>Write SQL</h3><p>Three missions cover filtering, aggregation and joins.</p></div>
+    <div class="card"><b>02 / EXECUTE</b><h3>Run locally</h3><p>SQLite runs in a browser worker against a fresh dataset.</p></div>
+    <div class="card"><b>03 / REVIEW</b><h3>Check results</h3><p>Compare returned rows and record the outcome on the device.</p></div>
+  </div>
+  <div class="footer"><span>QUERYCRAFT</span><span>04 / 06</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">Customer and model</div>
+  <h2>Start with training providers.</h2>
+  <p>Our proposed buyer is a vocational program teaching entry-level data skills.</p>
+  <div class="split">
+    <div class="box"><h3 class="accent">Free starter path</h3><p>Individual learners can explore the three missions without an account.</p></div>
+    <div class="box"><h3 class="accent">Per-cohort subscription</h3><p>Test paid shared reporting and expanded curricula with training providers. Pricing remains a hypothesis.</p></div>
+  </div>
+  <div class="footer"><span>QUERYCRAFT</span><span>05 / 06</span></div>
+</section>
+<section class="slide dark grid">
+  <div class="eyebrow">Next steps</div>
+  <h1>From local practice<br>to cohort insight.</h1>
+  <p>Validate the learning flow with instructors, then build authenticated classroom reporting and additional missions.</p>
+  <div class="footer"><span>QUERYCRAFT</span><span>06 / 06</span></div>
+</section>
+</body>
+</html>

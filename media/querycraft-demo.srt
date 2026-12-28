@@ -1,0 +1,23 @@
+1
+00:00:04,001 --> 00:00:09,053
+A guided retail analytics mission opens in the learning lab.
+
+2
+00:00:09,053 --> 00:00:13,112
+The schema and contextual hint help learners form a query.
+
+3
+00:00:13,112 --> 00:00:17,246
+Checking the starter query gives immediate feedback.
+
+4
+00:00:17,246 --> 00:00:24,473
+The learner filters and sorts the data, then checks the answer.
+
+5
+00:00:24,473 --> 00:00:32,281
+A completed mission unlocks the next skill.
+
+6
+00:00:32,281 --> 00:00:38,840
+The instructor view summarizes checks and skill completion on this device.
